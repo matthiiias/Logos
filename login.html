@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+   
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logos - Cadastro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    <header class="header-login">
+        <div class="header-content">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-chevron-left"></i> Voltar
+            </a>
+            
+            <span class="logo-text-login">
+                <span class="logo-icon-box">
+                    <i class="fas fa-book-open"></i>
+                </span> 
+                Logos
+            </span>
+        </div>
+    </header>
+
+    <div class="form-container">
+        <form>
+            <div class="mb-4">
+                <label for="nome-completo" class="form-label-custom">Nome completo</label>
+                <input 
+                    type="text" 
+                    class="form-control form-control-custom" 
+                    id="nome-completo" 
+                    placeholder="Informe seu nome completo" 
+                    maxlength="100" 
+                    
+                    oninput="apenasLetras(this)"
+                    
+                    pattern="[a-zA-ZáàâãéèêíïóôõöúçñÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇÑ\s\-]{2,100}" 
+                    title="Apenas letras (mínimo 2, máximo 100 caracteres). Não são permitidos números ou caracteres especiais."
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label for="email" class="form-label-custom">Informe seu e-mail</label>
+                <input type="email" class="form-control form-control-custom" id="email" required>
+                <div id="emailHelp" class="form-text-custom">
+                    Ex: @gmail, @outlook, @yahoo, etc.
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="data-nascimento" class="form-label-custom">Data de nascimento</label>
+                <input 
+                    type="tel" 
+                    class="form-control form-control-custom" 
+                    id="data-nascimento" 
+                    placeholder="dd/mm/aaaa" 
+                    maxlength="10" 
+                    onkeyup="mascaraData(this)" 
+                    required
+                >
+            </div>
+            
+            <button type="submit" class="btn btn-proximo">Próximo</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // =========================================================
+        // FUNÇÃO DE MÁSCARA PARA DATA (JÁ EXISTENTE)
+        // =========================================================
+        function mascaraData(campo) {
+            let valor = campo.value;
+            
+            // 1. Remove tudo o que não for dígito
+            valor = valor.replace(/\D/g, "");
+            
+            // 2. Limita a 8 números
+            valor = valor.substring(0, 8);
+
+            // 3. Insere as barras
+            if (valor.length > 2) {
+                valor = valor.replace(/^(\d{2})(\d)/, "$1/$2");
+            }
+            if (valor.length > 5) {
+                valor = valor.replace(/^(\d{2})\/(\d{2})(\d)/, "$1/$2/$3");
+            }
+
+            // 5. Atualiza o valor do campo
+            campo.value = valor;
+        }
+
+        // =========================================================
+        // FUNÇÃO PARA ACEITAR APENAS LETRAS (NOVA)
+        // =========================================================
+        function apenasLetras(campo) {
+            // Expressão Regular que aceita:
+            // [a-zA-Z] - letras de A a Z
+            // [áàâãéèêíïóôõöúçñÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇÑ] - letras acentuadas
+            // [\s] - espaços
+            // [\-] - hífens
+            
+            // Tudo que NÃO for isso (o ^ dentro dos colchetes) é substituído por vazio.
+            campo.value = campo.value.replace(/[^a-zA-ZáàâãéèêíïóôõöúçñÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇÑ\s\-]/g, '');
+        }
+    </script>
+</body>
+</html>

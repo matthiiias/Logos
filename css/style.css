@@ -1,0 +1,286 @@
+/* ======================== */
+/* Cores do Projeto (Variáveis) */
+/* ======================== */
+
+:root {
+    /* Cores Globais da identidade visual */
+    --cor-overlay: #9E775B;         /* Marrom-alaranjado escuro (header, overlay) */
+    --cor-fundo-login: #D6C2A6;     /* Marrom claro (fundo da página de login/registro) */
+    --cor-input-fundo: #4D3A2C;     /* Marrom escuro (fundo dos inputs) */
+    --cor-texto-claro: #F5E5D6;     /* Bege claro (textos na página inicial, logo) */
+    --cor-texto-escuro: #4D3A2C;    /* Marrom escuro (labels, texto do botão, etc.) */
+    --cor-botao-claro: #EBE5D6;     /* Bege claro/creme (botão "Próximo" e "Saiba Mais") */
+}
+
+/* ======================== */
+/* Estilos Gerais (Logo) */
+/* ======================== */
+
+/* Ícone da logo (livro no quadrado) - Simulação do Image.png */
+.logo-icon-box {
+    display: inline-flex; /* Usa flex para centralizar o ícone */
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cor-texto-claro);
+    color: var(--cor-overlay); /* Cor do livro dentro do quadrado */
+    border-radius: 5px; 
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* Ajustes de tamanho para o ícone de livro em cada página */
+.header-index .logo-icon-box {
+    width: 30px;
+    height: 30px;
+}
+
+.header-login .logo-icon-box {
+    width: 25px;
+    height: 25px;
+    font-size: 1rem;
+}
+
+
+/* ======================== */
+/* Estilos Específicos de index.html */
+/* ======================== */
+
+.index-body {
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.img-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-overlay);
+    opacity: 0.85; 
+    z-index: 1;
+}
+
+.header-index {
+    z-index: 10;
+    padding: 1.5rem 2.5rem; 
+    position: absolute; 
+    top: 0;
+    width: 100%;
+}
+
+.logo-text-index {
+    color: var(--cor-texto-claro);
+    font-weight: 500;
+    font-size: 1.5rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.btn-custom {
+    background-color: var(--cor-input-fundo);
+    color: var(--cor-texto-claro);
+    border: none;
+    padding: 0.5rem 1.2rem;
+    margin-left: 0.75rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn-custom:hover {
+    background-color: #33271F;
+    color: var(--cor-texto-claro);
+}
+
+.hero-section {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.text-content {
+    color: var(--cor-texto-claro);
+    max-width: 700px;
+    margin-left: 10%;
+    padding-top: 100px;
+}
+
+.text-content h1 {
+    font-family: serif;
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.text-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.btn-saiba-mais {
+    background-color: var(--cor-fundo-login);
+    color: var(--cor-texto-escuro);
+    font-weight: bold;
+    padding: 0.75rem 2rem;
+    border: none;
+    text-transform: uppercase;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+}
+
+.btn-saiba-mais:hover {
+    background-color: #C7B092;
+    color: var(--cor-texto-escuro);
+}
+
+/* ======================== */
+/* Estilos Específicos de login.html */
+/* ======================== */
+
+.login-body {
+    background-color: var(--cor-fundo-login);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 55px;
+    overflow-x: hidden;
+}
+
+.header-login {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--cor-overlay);
+    padding: 0.75rem 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.back-link {
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    position: absolute; 
+    left: 1rem;
+    transition: opacity 0.3s;
+}
+
+.back-link:hover {
+    opacity: 0.8;
+}
+
+.back-link i {
+    margin-right: 5px;
+}
+
+.logo-text-login {
+    color: var(--cor-texto-claro);
+    font-weight: 500;
+    font-size: 1.25rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.form-container {
+    width: 90%;
+    max-width: 450px;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+.form-label-custom {
+    color: var(--cor-texto-escuro);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+}
+
+.form-control-custom {
+    background-color: var(--cor-input-fundo);
+    color: var(--cor-texto-claro);
+    border: 1px solid var(--cor-input-fundo);
+    padding: 1.1rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    height: auto;
+    font-size: 1.1rem;
+}
+
+.form-control-custom::placeholder {
+    color: rgba(245, 229, 214, 0.7);
+    opacity: 1; 
+    font-weight: 300;
+}
+
+.form-control-custom:focus {
+    background-color: var(--cor-input-fundo);
+    color: var(--cor-texto-claro);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    border-color: var(--cor-input-fundo);
+}
+
+.form-text-custom {
+    color: var(--cor-texto-escuro);
+    font-size: 0.95rem;
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.btn-proximo {
+    width: 100%;
+    background-color: var(--cor-botao-claro);
+    color: var(--cor-texto-escuro);
+    font-weight: bold;
+    padding: 1.2rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+}
+
+.btn-proximo:hover {
+    background-color: #F0EAD6;
+    color: var(--cor-texto-escuro);
+}
